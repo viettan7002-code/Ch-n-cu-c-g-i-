@@ -214,3 +214,76 @@ fun PrefixBlockerApp() {
                                             Spacer(modifier = Modifier.width(12.dp))
                                             Text("$prefix...", fontSize = 18.sp, fontWeight = FontWeight.Bold)
                                         }
+                                        IconButton(onClick = {
+StorageHelper.removePrefix(context, prefix)
+prefixes = StorageHelper.getPrefixes(context)
+}) {
+Icon(Icons.Default.Delete, contentDescription = "Xóa", tint = Color.Gray)
+}
+}
+}
+}
+}
+}
+}
+1 -> {
+// TAB 2: THỐNG KÊ & LỊCH SỬ THỜI GIAN ĐÃ CHẶN
+Card(
+colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+modifier = Modifier.fillMaxWidth()
+) {
+Row(
+modifier = Modifier
+.fillMaxWidth()
+.padding(16.dp),
+horizontalArrangement = Arrangement.SpaceBetween,
+verticalAlignment = Alignment.CenterVertically
+) {
+Column {
+Text("Tổng số cuộc gọi đã chặn", fontSize = 14.sp)
+Text(
+"$totalBlocked cuộc gọi",
+fontSize = 26.sp,
+fontWeight = FontWeight.Bold
+)
+}
+if (logs.isNotEmpty()) {
+OutlinedButton(onClick = {
+StorageHelper.clearLogs(context)
+logs = emptyList()
+totalBlocked = 0
+}) {
+Text("Xóa lịch sử")
+}
+}
+}
+}
+Spacer(modifier = Modifier.height(16.dp))
+Text("Chi tiết thời gian chặn gần đây:", fontWeight = FontWeight.SemiBold)
+Spacer(modifier = Modifier.height(8.dp))
+if (logs.isEmpty()) {
+Text("Chưa có cuộc gọi nào bị chặn.", color = Color.Gray)
+} else {
+LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {Uri.parse("package:${context.packageName}")
+}
+context.startActivity(intent)
+},
+modifier = Modifier.fillMaxWidth()
+) {
+Text("Xem thống kê % Pin thực tế trong Cài đặt máy")
+}
+}
+}
+}
+}
+}
+}
+}
+fun checkCallScreeningRole(context: Context): Boolean {
+val roleManager = context.getSystemService(Context.ROLE_SERVICE) as RoleManager
+return roleManager.isRoleHeld(RoleManager.ROLE_CALL_SCREENING)
+}
+fun checkBatteryOptimization(context: Context): Boolean {
+val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+return pm.isIgnoringBatteryOptimizations(context.packageName)
+}
